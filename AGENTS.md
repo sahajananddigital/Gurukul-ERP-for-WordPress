@@ -28,3 +28,13 @@ Take the first option that fully works:
 - A shortcut with a known limit gets a code comment in this form: `shortcut: <the limit>, <when to upgrade>`.
 
 Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs, anything the user asked for.
+
+## Plugin testing & static analysis
+
+Run all plugin checks from `plugin/`:
+
+- **PHPStan**: `composer phpstan` (or `npm run phpstan`) — runs level 2 analysis using `phpstan.neon.dist` on `includes/src`. In restricted sandboxes where parallel worker sockets are blocked, run `vendor/bin/phpstan analyse -c phpstan.neon.dist --memory-limit=1G --debug`.
+- **PHPMD**: `composer phpmd` (or `npm run phpmd`) — runs mess detection using `phpmd.xml.dist` on `includes/src`. Also run PHPMD on any PHP files you add or modify (`php -d 'error_reporting=E_ALL & ~E_DEPRECATED' vendor/bin/phpmd analyze <path> --format text --ruleset phpmd.xml.dist --threads 1`) and do not introduce new violations.
+- **PHPCS**: `composer phpcs` (or `npm run lint:php`) — checks WordPress Coding Standards (`phpcs.xml.dist`).
+- **PHPUnit**: `composer test` (or `npm run test:php`) — runs PHP unit tests.
+- **JS / CSS / E2E**: `npm run lint:js`, `npm run lint:css`, `npm run test:js`, `npm run test:e2e`, and `npm run build`.

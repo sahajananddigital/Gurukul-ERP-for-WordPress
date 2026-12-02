@@ -216,12 +216,27 @@ Admin endpoints require WordPress authentication (cookie or Application Password
 
 ### WordPress Plugin
 ```bash
-# Run JavaScript unit tests (Jest)
+cd plugin
+
+# JavaScript unit tests (Jest) and linting
 npm run test
 npm run test:watch
+npm run lint:js
+npm run lint:css
+
+# PHP unit tests (PHPUnit) and WordPress Coding Standards (PHPCS)
+composer test          # or: npm run test:php
+composer phpcs         # or: npm run lint:php
+
+# PHP static analysis (PHPStan) and mess detection (PHPMD)
+composer phpstan       # or: npm run phpstan
+composer phpmd         # or: npm run phpmd
+
+# E2E tests (Playwright + WordPress Playground)
+npm run test:e2e
 
 # Check PHP syntax
-php -l includes/api/class-sahajanand-erp-api-*.php
+php -l includes/src/API/*.php
 
 # Test API endpoints
 curl http://localhost:9400/wp-json/sahajanand-erp/v1/content/dashboard
@@ -241,8 +256,7 @@ npm run android -- -d "device_name"
 ## 📖 Documentation
 
 - **[AI_CONTEXT.md](./AI_CONTEXT.md)** - Complete technical reference
-- **[Walkthrough](./walkthrough.md)** - Implementation summary (in artifacts)
-- **[Implementation Plan](./implementation_plan.md)** - Pagination roadmap (in artifacts)
+- **[ROADMAP.md](./ROADMAP.md)** - Product roadmap
 
 ---
 
