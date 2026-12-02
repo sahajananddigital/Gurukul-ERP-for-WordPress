@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Sahajanand ERP PHPMD Ruleset"
+	xmlns="https://phpmd.org/xml/ruleset/1.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="https://phpmd.org/xml/ruleset/1.0.0 http://phpmd.org/xml/ruleset_xml_schema_1.0.0.xsd"
+	xsi:noNamespaceSchemaLocation="https://phpmd.org/xml/ruleset_xml_schema_1.0.0.xsd">
+	<description>PHPMD ruleset for Sahajanand ERP WordPress plugin.</description>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/build/*</exclude-pattern>
+	<exclude-pattern>*/tests/*</exclude-pattern>
+	<exclude-pattern>*/includes/lib/*</exclude-pattern>
+	<exclude-pattern>*/addons/*</exclude-pattern>
+
+	<rule ref="rulesets/cleancode.xml">
+		<exclude name="StaticAccess"/>
+		<exclude name="ElseExpression"/>
+	</rule>
+
+	<rule ref="rulesets/codesize.xml"/>
+	<rule ref="rulesets/design.xml"/>
+
+	<rule ref="rulesets/naming.xml">
+		<exclude name="ShortClassName"/>
+		<exclude name="ShortVariable"/>
+	</rule>
+	<rule ref="rulesets/naming.xml/ShortClassName">
+		<properties>
+			<property name="exceptions" value="HR,CRM"/>
+		</properties>
+	</rule>
+	<rule ref="rulesets/naming.xml/ShortVariable">
+		<properties>
+			<property name="exceptions" value="id,wp,db,i,h"/>
+		</properties>
+	</rule>
+
+	<rule ref="rulesets/unusedcode.xml">
+		<exclude name="UnusedFormalParameter"/>
+	</rule>
+</ruleset>

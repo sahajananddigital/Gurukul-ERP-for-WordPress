@@ -1,14 +1,14 @@
-# Project Context: Gurukul ERP & Mobile App
+# Project Context: Sahajanand ERP & Mobile App
 
 **Usage**: Provide this document to any LLM/AI assistant to establish immediate context for the project.
 
 ## 1. Project Overview
-**Name**: Gurukul ERP (Monorepo)
+**Name**: Sahajanand ERP (Monorepo)
 **Goal**: A comprehensive management system for a Gurukul (spiritual educational institute) consisting of a WordPress Backend and a React Native Mobile App.
 
 ### Directory Structure
 - **root**: Monorepo root.
-- **`plugin/`**: WordPress Plugin ("Gurukul ERP").
+- **`plugin/`**: WordPress Plugin ("Sahajanand ERP").
     - Acts as the Backend, Admin Panel, and API Provider.
 - **`app/`**: React Native Mobile Application ("Gurukul App").
     - Built with **Expo** (Managed workflow).
@@ -29,11 +29,13 @@
     - **Reference**: [Gutenberg Storybook](https://wordpress.github.io/gutenberg/?path=/docs/docs-introduction--page).
     - **Media**: Use `wp.media` (WordPress Native Uploader) within the React App for image handling. Enqueue scripts via `admin_enqueue_scripts`.
     - **Build System & Testing**:
-        - Tools: `@wordpress/scripts`.
+        - Tools: `@wordpress/scripts`, Composer.
         - Command: `npm run build` (Compiles React sources from `src/` to `build/`).
         - Entry Point: `plugin/src/index.js` renders the Master Layout holding the Sidebar and Routing.
-        - **Unit Tests**: Use `jest` and `@testing-library/react`.
-        - **E2E Tests**: Use `wp-scripts test-e2e` with `@wordpress/env` (Playwright-based).
+        - **JS Unit Tests**: Use `jest` and `@testing-library/react` (`npm run test`).
+        - **PHP Unit Tests**: Use PHPUnit (`composer test` / `npm run test:php`).
+        - **PHP Static Analysis & Quality**: Use PHPCS (`composer phpcs` / `phpcs.xml.dist`), PHPStan (`composer phpstan` / `phpstan.neon.dist`), and PHPMD (`composer phpmd` / `phpmd.xml.dist`).
+        - **E2E Tests**: Use Playwright (`npm run test:e2e`) with WordPress Playground CLI.
 - **Modules & Addons**:
     - **Core Modules**: Located in `plugin/modules/`. Provide free, core functionality.
     - **Premium Addons**: Managed via `SAHAJANAND_ERP_Addon_Manager` and exposed to the SPA to display active/inactive premium features.
@@ -251,7 +253,7 @@ Standard data-entry components.
 
 ### 7. Media & Feedback
 *   **`Icon`**: The SVG wrapper component.
-*   **`Dashicon`**: Standard WordPress legacy icons.
+*   **`Dashicon`**: Standard WordPress admin icons.
 *   **`Spinner`**: The standard WordPress loading circle.
 *   **`ProgressBar`**: A horizontal loading indicator.
 *   **`FormFileUpload` / `DropZone`**: Components for handling drag-and-drop or file upload selection.
@@ -272,7 +274,7 @@ Standard data-entry components.
 
 # WordPress Packages Reference Guide
 
-This document provides a reference for the `@wordpress/*` packages used in our ERP application. While the [Components Style Guide](./COMPONENTS_GUIDE.md) focuses purely on UI elements, this guide covers the architectural and utility packages that power the logic, state, and ecosystem of our plugin.
+This document provides a reference for the `@wordpress/*` packages used in our ERP application. While the [Components Style Guide](#sahajanand-erp---gutenberg-components-style-guide) focuses purely on UI elements, this guide covers the architectural and utility packages that power the logic, state, and ecosystem of our plugin.
 
 **Reference:** [WordPress Block Editor Packages](https://developer.wordpress.org/block-editor/reference-guides/packages/)
 
@@ -320,7 +322,7 @@ The internationalization (i18n) package. It allows strings in JavaScript to be t
 
 ### `@wordpress/components`
 The primary User Interface library. It contains all the buttons, inputs, modals, and layout containers needed to build interfaces that match WordPress's native look and feel.
-*   *(See `COMPONENTS_GUIDE.md` for the full directory of components).*
+*   *(See the Gutenberg Components Style Guide section above for the full directory of components).*
 
 ### `@wordpress/dataviews`
 A modern WordPress package designed for building robust, data-driven interfaces. It provides pre-built patterns for rendering lists, tables, and grids of data with built-in sorting, filtering, and pagination.
